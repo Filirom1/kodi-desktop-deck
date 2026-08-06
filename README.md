@@ -45,6 +45,25 @@ exec firefox --kiosk https://www.netflix.com/
 
 Make the script executable, then place an image at the `Icon` path. Kodi will show the image in list and poster-style views.
 
+### Starting graphical applications through systemd
+
+Some graphical applications may fail when Kodi starts them as child processes, even though the same `.desktop` file works from the desktop environment. A useful workaround is to submit the application to the user's systemd manager with `systemd-run --user`. The manager is reached through the user session D-Bus, so the browser is no longer owned by Kodi and Kodi remains available after the browser closes.
+
+For example, this variant starts Firefox as a transient user service while retaining the default Firefox profile:
+
+```sh
+#!/usr/bin/env sh
+exec systemd-run --user --collect --quiet --service-type=exec \
+	--unit=netflix-kiosk \
+	--setenv="DISPLAY=${DISPLAY:-:0}" \
+	--setenv="XAUTHORITY=${XAUTHORITY:-$HOME/.Xauthority}" \
+	--setenv="XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+	--setenv="HOME=$HOME" \
+	firefox --kiosk https://www.netflix.com/
+```
+
+`--collect` removes the transient unit after Firefox exits. During troubleshooting, inspect it with `systemctl --user status netflix-kiosk`. Add `--property="StandardOutput=append:$HOME/.kodi/temp/netflix-kiosk.log"` and `--property="StandardError=append:$HOME/.kodi/temp/netflix-kiosk.log"` to retain the browser output in Kodi's temporary directory.
+
 ## Icons
 
 `Icon` can be:
