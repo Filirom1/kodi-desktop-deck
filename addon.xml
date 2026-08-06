@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.program.desktoplauncher" name="Desktop Launcher" version="1.0.0" provider-name="Local">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="fr_FR">Lanceur de fichiers .desktop</summary>
+    <description lang="fr_FR">Affiche et lance les applications décrites dans un dossier de fichiers .desktop.</description>
+    <platform>all</platform>
+  </extension>
+</addon>

@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Language: fr_FR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "#30000"
+msgid "Dossier des fichiers .desktop"
+msgstr "Dossier des fichiers .desktop"
+
+msgctxt "#30001"
+msgid "Leave empty to use the system Desktop directory"
+msgstr "Laisser vide pour utiliser le dossier Bureau du système"

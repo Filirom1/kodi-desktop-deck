@@ -1,0 +1,64 @@
+# Kodi Desktop Deck
+
+Kodi Desktop Deck is a lightweight Kodi program add-on that turns standard freedesktop `.desktop` files into a visual launcher. It is useful for starting web apps, games, emulators, and local programs from Kodi while preserving their name, description, and artwork.
+
+## Features
+
+- Scans a configurable folder for `.desktop` files.
+- Uses `Name` and `Comment` for the Kodi label and description.
+- Uses `Icon` as Kodi artwork (`icon`, `thumb`, `poster`, and `fanart`).
+- Uses the system XDG Desktop directory by default, followed by the `kodi` subdirectory.
+- Allows overriding the scanned folder in the add-on settings.
+- Launches `Exec` commands through the shell and returns to Kodi when the command exits.
+
+## Default directory
+
+With an empty **Desktop entry folder** setting, the add-on resolves the system desktop directory in this order:
+
+1. `XDG_DESKTOP_DIR` from the environment;
+2. `XDG_DESKTOP_DIR` from `~/.config/user-dirs.dirs`;
+3. `~/Desktop` as a fallback.
+
+It then scans its `kodi` subdirectory. For example, on a French Linux desktop this is typically `~/Bureau/kodi`.
+
+## Netflix example
+
+Create `~/Bureau/kodi/netflix.desktop`:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Netflix
+Comment=Netflix in Firefox kiosk mode
+Exec=/home/kodi/bin/netflix-kiosk
+Icon=/home/kodi/Bureau/kodi/netflix.png
+Terminal=false
+Categories=AudioVideo;Video;
+```
+
+A simple launcher script could be:
+
+```sh
+#!/usr/bin/env sh
+exec firefox --kiosk https://www.netflix.com/
+```
+
+Make the script executable, then place an image at the `Icon` path. Kodi will show the image in list and poster-style views.
+
+## Icons
+
+`Icon` can be:
+
+- an absolute image path;
+- a relative image path next to the `.desktop` file;
+- an icon name provided by the active Kodi theme.
+
+## Installation
+
+Package the directory as a Kodi add-on, or install it in Kodi's add-ons directory as `plugin.program.desktoplauncher`. Open it from **Add-ons → Program add-ons → Desktop Launcher**.
+
+For a NixOS package definition, see the companion configuration in the original project.
+
+## License
+
+MIT.
