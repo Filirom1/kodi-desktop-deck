@@ -2,6 +2,10 @@
 
 Kodi Desktop Deck is a lightweight Kodi program add-on that turns standard freedesktop `.desktop` files into a visual launcher. It is useful for starting web apps, games, emulators, and local programs from Kodi while preserving their name, description, and artwork.
 
+## Platform support
+
+Kodi Desktop Deck is designed for Linux systems using freedesktop `.desktop` files and is only supported on Linux. macOS has not been tested. Android, Windows, and other non-Linux platforms are not supported.
+
 ## Features
 
 - Scans a configurable folder for `.desktop` files.
